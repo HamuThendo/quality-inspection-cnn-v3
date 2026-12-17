@@ -158,7 +158,7 @@ tests/        automated tests
 | Training and evaluation on real photos | Run. Results above |
 | Dashboard | Checked in Chrome with the real model |
 | Notebook | Executed from start to end |
-| Docker image and GitHub Actions workflow | Written but **not yet run** |
+| Docker image and GitHub Actions workflow | Run on GitHub and passing |
 | Use on a production line | Not tested |
 
 ## Limitations
