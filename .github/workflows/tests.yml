@@ -1,0 +1,28 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest --cov=api --cov=model --cov-fail-under=90
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t quality-inspection .
+      - run: docker run -d --name app -p 8000:8000 quality-inspection
+      - run: curl --fail --retry 20 --retry-delay 3 --retry-all-errors http://localhost:8000/health
+      - if: always()
+        run: docker logs app
