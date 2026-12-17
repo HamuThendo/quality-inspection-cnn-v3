@@ -1,0 +1,118 @@
+{
+  "model_version": "3.0.0+202612161317",
+  "architecture": "MobileNetV2 (ImageNet) with a 16 px patch-level defect head",
+  "class_names": [
+    "good",
+    "defective"
+  ],
+  "image_size": 320,
+  "threshold": 0.09398302435874939,
+  "threshold_rule": "highest with validation recall >= 0.95",
+  "model_sha256": "414c6941ece3a9042b5335b753aebcfc4934a3872c064ae38c4c8ef922e465fd",
+  "dataset": "Magnetic Tile Defect (Huang et al., 2020)",
+  "dataset_counts": {
+    "train": {
+      "good": 605,
+      "defective": 201
+    },
+    "validation": {
+      "good": 179,
+      "defective": 94
+    },
+    "test": {
+      "good": 168,
+      "defective": 97
+    }
+  },
+  "config": {
+    "image_size": 320,
+    "batch_size": 16,
+    "head_steps": 100,
+    "fine_tune_steps": 700,
+    "steps_per_epoch": 50,
+    "head_lr": 0.001,
+    "fine_tune_lr": 0.0003,
+    "weight_decay": 0.0001,
+    "averaging": 0.99,
+    "fine_tune_from": "block_6_expand",
+    "patch_loss_weight": 1.0,
+    "target_recall": 0.95,
+    "seed": 2
+  },
+  "validation_metrics": {
+    "accuracy": 0.8754578754578755,
+    "precision": 0.75,
+    "recall": 0.9574468085106383,
+    "f1": 0.8411214953271028,
+    "specificity": 0.8324022346368715,
+    "false_acceptance_rate": 0.0425531914893617,
+    "false_rejection_rate": 0.16759776536312848,
+    "roc_auc": 0.9611910139070486,
+    "confusion": {
+      "defect_caught": 90,
+      "defect_missed": 4,
+      "good_rejected": 30,
+      "good_accepted": 149
+    }
+  },
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.22.0",
+    "keras": "3.16.0"
+  },
+  "test_metrics": {
+    "images": 265,
+    "products": 45,
+    "synthetic": false,
+    "metrics": {
+      "accuracy": 0.8528301886792453,
+      "precision": 0.7959183673469388,
+      "recall": 0.8041237113402062,
+      "f1": 0.8,
+      "specificity": 0.8809523809523809,
+      "false_acceptance_rate": 0.1958762886597938,
+      "false_rejection_rate": 0.11904761904761904,
+      "roc_auc": 0.9220667648502701,
+      "confusion": {
+        "defect_caught": 78,
+        "defect_missed": 19,
+        "good_rejected": 20,
+        "good_accepted": 148
+      }
+    },
+    "confidence_intervals": {
+      "accuracy": [
+        0.7695167954648015,
+        0.9251006204930404
+      ],
+      "precision": [
+        0.6018055555555556,
+        0.9241527623285131
+      ],
+      "recall": [
+        0.6266593406593407,
+        0.9519622093023253
+      ],
+      "f1": [
+        0.6374965659340659,
+        0.902566371681416
+      ],
+      "specificity": [
+        0.794256157635468,
+        0.9487179487179487
+      ],
+      "false_acceptance_rate": [
+        0.04803779069767442,
+        0.3733406593406593
+      ],
+      "false_rejection_rate": [
+        0.05128205128205128,
+        0.20574384236453186
+      ],
+      "roc_auc": [
+        0.8188628729944519,
+        0.9865460764515701
+      ]
+    }
+  }
+}

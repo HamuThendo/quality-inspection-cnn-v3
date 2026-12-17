@@ -1,0 +1,91 @@
+{
+  "model_version": "3.0.0+202612161317",
+  "dataset": "Magnetic Tile Defect (Huang et al., 2020)",
+  "synthetic": false,
+  "images": 265,
+  "products": 45,
+  "intervals_by_product": true,
+  "threshold": 0.09398302435874939,
+  "metrics": {
+    "accuracy": 0.8528301886792453,
+    "precision": 0.7959183673469388,
+    "recall": 0.8041237113402062,
+    "f1": 0.8,
+    "specificity": 0.8809523809523809,
+    "false_acceptance_rate": 0.1958762886597938,
+    "false_rejection_rate": 0.11904761904761904,
+    "roc_auc": 0.9220667648502701,
+    "confusion": {
+      "defect_caught": 78,
+      "defect_missed": 19,
+      "good_rejected": 20,
+      "good_accepted": 148
+    }
+  },
+  "confidence_intervals": {
+    "accuracy": [
+      0.7695167954648015,
+      0.9251006204930404
+    ],
+    "precision": [
+      0.6018055555555556,
+      0.9241527623285131
+    ],
+    "recall": [
+      0.6266593406593407,
+      0.9519622093023253
+    ],
+    "f1": [
+      0.6374965659340659,
+      0.902566371681416
+    ],
+    "specificity": [
+      0.794256157635468,
+      0.9487179487179487
+    ],
+    "false_acceptance_rate": [
+      0.04803779069767442,
+      0.3733406593406593
+    ],
+    "false_rejection_rate": [
+      0.05128205128205128,
+      0.20574384236453186
+    ],
+    "roc_auc": [
+      0.8188628729944519,
+      0.9865460764515701
+    ]
+  },
+  "recall_by_defect": {
+    "Blowhole": {
+      "caught": 24,
+      "images": 30,
+      "products": 4
+    },
+    "Break": {
+      "caught": 18,
+      "images": 24,
+      "products": 5
+    },
+    "Crack": {
+      "caught": 12,
+      "images": 12,
+      "products": 2
+    },
+    "Fray": {
+      "caught": 8,
+      "images": 8,
+      "products": 2
+    },
+    "Uneven": {
+      "caught": 16,
+      "images": 23,
+      "products": 4
+    }
+  },
+  "gradcam_localisation": {
+    "images": 77,
+    "peak_on_defect": 0.6493506493506493,
+    "expected_by_chance": 0.06431818181818182
+  }
+}

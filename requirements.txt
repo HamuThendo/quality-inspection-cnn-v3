@@ -1,0 +1,12 @@
+# Everything the API and training need. Tested together on Python 3.13.
+fastapi==0.168.1
+keras==3.16.0
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+prometheus_client==0.27.0
+pydantic==2.14.4
+python-multipart==0.0.34
+starlette==1.10.0
+tensorflow==2.22.0
+uvicorn==0.58.0

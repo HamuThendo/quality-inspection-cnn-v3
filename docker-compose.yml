@@ -1,0 +1,22 @@
+services:
+  inspector:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      QI_MODE: ${QI_MODE:-model}
+      QI_ALLOWED_ORIGINS: ${QI_ALLOWED_ORIGINS:-}
+    volumes:
+      # Replace the model without rebuilding the image.
+      - ./saved_model:/app/saved_model:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

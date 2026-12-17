@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product quality inspection</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Product quality inspection</h1>
+    <p id="status" role="status">Checking the service…</p>
+  </header>
+  <p id="banner" role="alert" hidden></p>
+
+  <main>
+    <section class="panel">
+      <h2>Inspect one photo</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+        <span id="drop-text">Choose a photo or drop it here</span>
+        <img id="preview" alt="" hidden>
+      </label>
+      <label class="check"><input type="checkbox" id="use-cam" checked> Show what influenced the model</label>
+      <button id="inspect" disabled>Inspect</button>
+      <p class="message" id="single-message" role="alert"></p>
+    </section>
+
+    <section class="panel" id="result" aria-live="polite">
+      <h2>Result</h2>
+      <p id="empty">No photo inspected yet.</p>
+      <div id="outcome" hidden>
+        <p id="verdict"></p>
+        <p id="verdict-text"></p>
+        <ul id="warnings"></ul>
+        <div id="scale">
+          <div class="bar"><span id="fill"></span><i id="mark"></i></div>
+          <p class="small" id="scale-text"></p>
+        </div>
+        <figure id="cam" hidden>
+          <div class="tabs" id="cam-tabs"></div>
+          <img id="cam-image" alt="Grad-CAM view of the inspected photo">
+          <figcaption class="small" id="cam-note"></figcaption>
+        </figure>
+        <p class="small" id="meta"></p>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Inspect a batch</h2>
+      <p>Choose several photos. To carry batch numbers or notes into the results, also add a CSV
+        with a <code>filename</code> column that matches the photo names.</p>
+      <div class="row">
+        <label>Photos <input type="file" id="batch-files" multiple accept="image/*"></label>
+        <label>CSV (optional) <input type="file" id="batch-csv" accept=".csv,text/csv"></label>
+        <button id="run-batch" disabled>Inspect batch</button>
+      </div>
+      <p class="message" id="batch-message" role="alert"></p>
+    </section>
+
+    <section class="panel wide">
+      <div class="row spread">
+        <h2>Inspections in this session</h2>
+        <div>
+          <button class="plain" id="export" disabled>Download CSV</button>
+          <button class="plain" id="clear" disabled>Clear</button>
+        </div>
+      </div>
+      <p id="totals">Nothing inspected yet.</p>
+      <div class="scroll">
+        <table id="history" hidden>
+          <thead><tr><th>Time</th><th>Photo</th><th>Status</th><th>Defect score</th><th>Details</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel wide" id="model-panel" hidden>
+      <h2>How reliable is this model?</h2>
+      <p id="model-text"></p>
+      <dl id="model-metrics"></dl>
+    </section>
+  </main>
+</body>
+</html>

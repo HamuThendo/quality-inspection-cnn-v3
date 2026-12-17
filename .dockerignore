@@ -1,0 +1,7 @@
+*
+!api
+!model
+!dashboard
+!saved_model
+!requirements.txt
+**/__pycache__

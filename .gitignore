@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.coverage
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+raw/
+data/*
+!data/.gitkeep
+data_demo/
